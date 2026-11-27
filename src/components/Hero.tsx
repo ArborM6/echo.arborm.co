@@ -94,9 +94,10 @@ export function Hero() {
               </a>
             </div>
 
-            <div className="mt-10 flex items-center gap-4 ink-faint font-sans-cn text-[11px] tracking-widest">
-              
-              <span>{t('hero.tag_chinese')}</span>
+            <div className="mt-10 flex flex-wrap items-center gap-x-4 gap-y-2 ink-faint font-sans-cn text-[11px] tracking-widest">
+              <span>{t('hero.tag_langs')}</span>
+              <span className="w-px h-3 bg-current opacity-30" />
+              <span>{t('hero.tag_guest')}</span>
               <span className="w-px h-3 bg-current opacity-30" />
               <span>{t('hero.tag_no_ads')}</span>
             </div>
@@ -108,8 +109,9 @@ export function Hero() {
             <div>
               
               <PhoneMockup
-                imageSrc="/image.png"
-                imageAlt="回响 - 白色主题" />
+                imageSrc="/screens/hero.webp"
+                imageAlt={t('hero.mockup_alt')}
+                eager />
               
             </div>
           </div>

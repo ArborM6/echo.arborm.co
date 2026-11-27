@@ -90,11 +90,11 @@ export function Nav() {
           to="/"
           onClick={handleBrandClick}
           aria-label={t('nav.brand_aria')}
-          className="flex items-center gap-3 group">
+          className="flex items-center gap-3 group shrink-0">
           
           {/* Brand logo */}
           <span
-            className="relative inline-flex items-center justify-center w-[26px] h-[26px] rounded-full overflow-hidden"
+            className="relative inline-flex items-center justify-center w-[26px] h-[26px] rounded-full overflow-hidden shrink-0"
             aria-hidden="true"
             style={{
               border: '1px solid var(--hairline)'
@@ -107,7 +107,7 @@ export function Nav() {
             
           </span>
 
-          <span className="flex items-baseline gap-2 transition-opacity duration-500 group-hover:opacity-90">
+          <span className="flex items-baseline gap-2 whitespace-nowrap transition-opacity duration-500 group-hover:opacity-90">
             <span className="brand-script text-2xl md:text-[26px] ink-text leading-none">
               回响
             </span>
@@ -119,13 +119,13 @@ export function Nav() {
         </Link>
 
         {/* Right side */}
-        <nav className="flex items-center gap-1 md:gap-2">
+        <nav className="flex items-center gap-1 md:gap-2 shrink-0">
           {onHome &&
           links.map((l) =>
           <a
             key={l.label}
             href={l.href}
-            className="relative font-song text-sm ink-soft hover:ink-text transition-colors duration-500 px-3 py-1.5 group/link">
+            className="hidden md:inline-block relative whitespace-nowrap font-song text-sm ink-soft hover:ink-text transition-colors duration-500 px-3 py-1.5 group/link">
             
                 <span>{l.label}</span>
                 {/* animated underline */}
@@ -143,7 +143,7 @@ export function Nav() {
           {onHome &&
           <span
             aria-hidden="true"
-            className="hidden sm:inline-block w-px h-3.5 mx-1 md:mx-2"
+            className="hidden md:inline-block w-px h-3.5 mx-1 md:mx-2"
             style={{
               background: 'rgba(74, 74, 69, 0.18)'
             }} />
@@ -155,7 +155,7 @@ export function Nav() {
             href="https://arborm.co/"
             target="_blank"
             rel="noopener noreferrer"
-            className="group/company inline-flex items-center gap-1.5 font-song text-sm ink-soft hover:ink-text transition-colors duration-500 px-3 py-1.5"
+            className="group/company inline-flex items-center gap-1.5 whitespace-nowrap font-song text-sm ink-soft hover:ink-text transition-colors duration-500 px-2.5 md:px-3 py-1.5"
             aria-label={t('nav.company_aria')}>
             
             <span>{t('nav.company')}</span>

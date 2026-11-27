@@ -6,6 +6,7 @@ import { LegalLayout } from '../components/LegalLayout';
 import { useLanguage } from '../i18n';
 import { splitIntoSentences } from '../sentences';
 
+const APPLE_SUBSCRIPTIONS_URL = 'https://apps.apple.com/account/subscriptions';
 const GOOGLE_PLAY_SUBSCRIPTIONS_URL = 'https://play.google.com/store/account/subscriptions';
 
 export function DeleteAccount() {
@@ -58,14 +59,24 @@ export function DeleteAccount() {
             {splitIntoSentences(t('delete.subscription_notice')).map((sentence, idx) => (
               <p key={idx}>{sentence}</p>
             ))}
-            <a
-              href={GOOGLE_PLAY_SUBSCRIPTIONS_URL}
-              target="_blank"
-              rel="noopener noreferrer"
-              style={{ color: 'var(--gold)' }}
-            >
-              {t('delete.subscription_link')}
-            </a>
+            <div className="flex flex-wrap gap-x-5 gap-y-2 mt-2">
+              <a
+                href={APPLE_SUBSCRIPTIONS_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                style={{ color: 'var(--gold)' }}
+              >
+                {t('delete.subscription_link_apple')}
+              </a>
+              <a
+                href={GOOGLE_PLAY_SUBSCRIPTIONS_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                style={{ color: 'var(--gold)' }}
+              >
+                {t('delete.subscription_link_google')}
+              </a>
+            </div>
           </div>
 
           <form onSubmit={handleSubmit} aria-busy={loading}>

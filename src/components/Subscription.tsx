@@ -11,8 +11,11 @@ export function Subscription() {
   const perks = [t('sub.perk1'), t('sub.perk2')];
 
   const rows = [
-  { feature: t('sub.row_image'), free: t('sub.val_no_image'), pro: '✓' },
-  { feature: t('sub.row_manual'), free: t('sub.val_1'), pro: t('sub.val_3') }];
+    { feature: t('sub.row_daily'), free: '✓', pro: '✓' },
+    { feature: t('sub.row_reading'), free: '✓', pro: '✓' },
+    { feature: t('sub.row_image'), free: t('sub.val_no_image'), pro: '✓' },
+    { feature: t('sub.row_manual'), free: t('sub.val_1'), pro: t('sub.val_3') }
+  ];
 
   return (
     <section

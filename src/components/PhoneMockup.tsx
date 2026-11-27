@@ -19,21 +19,23 @@ type Props = {
   imageAlt?: string;
   className?: string;
   scale?: number;
+  eager?: boolean;
 };
 export function PhoneMockup({
   screen = 'reading',
   imageSrc,
   imageAlt = '',
   className = '',
-  scale = 1
+  scale = 1,
+  eager = false
 }: Props) {
   const useImage = Boolean(imageSrc);
   return (
     <div
       className={`relative ${className}`}
       style={{
-        width: 280 * scale,
-        height: 580 * scale
+        width: 274 * scale,
+        height: 600 * scale
       }}>
       
       {/* phone frame */}
@@ -42,21 +44,22 @@ export function PhoneMockup({
         style={{
           background: 'linear-gradient(160deg, #d4d4d2, #a8a8a4)',
           boxShadow:
-          '0 1px 0 rgba(255,255,255,0.5) inset, 0 18px 40px -20px rgba(58,58,56,0.28)'
+          '0 1px 0 rgba(255,255,255,0.5) inset, 0 22px 48px -22px rgba(30,30,28,0.34)'
         }}>
         
         <div
           className="relative w-full h-full rounded-[38px] overflow-hidden"
           style={{
-            background: '#FFFFFF'
+            background: '#F5F1E6'
           }}>
           
           {useImage ?
           <img
             src={imageSrc}
             alt={imageAlt}
-            className="absolute inset-0 w-full h-full object-cover"
-            loading="lazy" /> :
+            className="absolute inset-0 w-full h-full object-cover object-top"
+            loading={eager ? 'eager' : 'lazy'}
+            decoding="async" /> :
 
 
           <>

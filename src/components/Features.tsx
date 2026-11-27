@@ -1,6 +1,13 @@
 import React from 'react';
 import { motion } from 'framer-motion';
-import { Mountain, Droplet, Bookmark, Leaf } from 'lucide-react';
+import {
+  Mountain,
+  ScrollText,
+  Languages,
+  Calendar,
+  LayoutGrid,
+  BookOpen
+} from 'lucide-react';
 import { MountainDivider } from './MountainDivider';
 import { useLanguage } from '../i18n';
 
@@ -8,26 +15,37 @@ export function Features() {
   const { t } = useLanguage();
 
   const features = [
-  {
-    icon: <Mountain className="w-6 h-6" strokeWidth={1.2} />,
-    title: t('features.item1_title'),
-    desc: t('features.item1_desc')
-  },
-  {
-    icon: <Droplet className="w-6 h-6" strokeWidth={1.2} />,
-    title: t('features.item2_title'),
-    desc: t('features.item2_desc')
-  },
-  {
-    icon: <Bookmark className="w-6 h-6" strokeWidth={1.2} />,
-    title: t('features.item3_title'),
-    desc: t('features.item3_desc')
-  },
-  {
-    icon: <Leaf className="w-6 h-6" strokeWidth={1.2} />,
-    title: t('features.item4_title'),
-    desc: t('features.item4_desc')
-  }];
+    {
+      icon: <Mountain className="w-5 h-5" strokeWidth={1.3} />,
+      title: t('features.item1_title'),
+      desc: t('features.item1_desc')
+    },
+    {
+      icon: <ScrollText className="w-5 h-5" strokeWidth={1.3} />,
+      title: t('features.item2_title'),
+      desc: t('features.item2_desc')
+    },
+    {
+      icon: <Languages className="w-5 h-5" strokeWidth={1.3} />,
+      title: t('features.item3_title'),
+      desc: t('features.item3_desc')
+    },
+    {
+      icon: <Calendar className="w-5 h-5" strokeWidth={1.3} />,
+      title: t('features.item4_title'),
+      desc: t('features.item4_desc')
+    },
+    {
+      icon: <LayoutGrid className="w-5 h-5" strokeWidth={1.3} />,
+      title: t('features.item5_title'),
+      desc: t('features.item5_desc')
+    },
+    {
+      icon: <BookOpen className="w-5 h-5" strokeWidth={1.3} />,
+      title: t('features.item6_title'),
+      desc: t('features.item6_desc')
+    }
+  ];
 
   return (
     <section
@@ -75,46 +93,38 @@ export function Features() {
           </div>
         </motion.div>
 
-        <div className="mt-24 md:mt-28 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-y-20 gap-x-4 relative">
-          {features.map((f, i) =>
-          <motion.div
-            key={f.title}
-            initial={{
-              opacity: 0,
-              y: 20
-            }}
-            whileInView={{
-              opacity: 1,
-              y: 0
-            }}
-            viewport={{
-              once: true,
-              margin: '-80px'
-            }}
-            transition={{
-              duration: 1.2,
-              delay: i * 0.15,
-              ease: 'easeOut'
-            }}
-            className="relative px-6 text-center lg:text-left">
-            
-              {/* vertical ink line between desktop columns */}
-              {i > 0 &&
-            <div
-              className="hidden lg:block absolute left-0 top-2 bottom-2 w-px"
+        <div className="mt-20 md:mt-24 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-x-8 gap-y-12 md:gap-y-16 relative">
+          {features.map((f, i) => (
+            <motion.div
+              key={i}
+              initial={{
+                opacity: 0,
+                y: 20
+              }}
+              whileInView={{
+                opacity: 1,
+                y: 0
+              }}
+              viewport={{
+                once: true,
+                margin: '-80px'
+              }}
+              transition={{
+                duration: 1.0,
+                delay: (i % 3) * 0.12,
+                ease: 'easeOut'
+              }}
+              className="relative px-6 py-7 rounded-2xl text-center sm:text-left transition-colors duration-500"
               style={{
-                background:
-                'linear-gradient(to bottom, transparent, rgba(74,74,69,0.18), transparent)'
-              }} />
-
-            }
-              <div
-              className="ink-soft mb-5 inline-flex items-center justify-center w-12 h-12 rounded-full"
-              style={{
-                background: 'rgba(242,234,218,0.5)',
-                border: '1px solid rgba(74,74,69,0.10)'
+                background: 'var(--frosted-bg)',
+                border: '1px solid var(--hairline-soft)'
               }}>
-              
+              <div
+                className="ink-soft mb-5 inline-flex items-center justify-center w-11 h-11 rounded-full"
+                style={{
+                  background: 'var(--paper-warm)',
+                  border: '1px solid var(--hairline)'
+                }}>
                 {f.icon}
               </div>
               <h3 className="font-song text-xl ink-text tracking-wider mb-3">
@@ -122,9 +132,9 @@ export function Features() {
               </h3>
               <p className="font-song text-sm leading-[2] ink-soft">{f.desc}</p>
             </motion.div>
-          )}
+          ))}
         </div>
       </div>
-    </section>);
-
+    </section>
+  );
 }
