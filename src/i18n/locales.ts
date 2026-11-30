@@ -108,7 +108,7 @@ const zhCN: Record<string, string> = {
   'footer.terms': '服务条款',
   'footer.support': '帮助中心',
   'footer.delete_account': '删除账号',
-  'footer.copyright': '© 2026 合肥阿博木科技有限公司 版权所有',
+  'footer.copyright': '© 2026 合肥阿博木科技有限责任公司 版权所有',
 
   // Legal Layout
   'legal.back': '返回',
@@ -127,7 +127,7 @@ const zhCN: Record<string, string> = {
   'privacy.title': 'Echo 隐私政策',
   "privacy.effective_date": "2026-11-17",
   "privacy.version": "v1.7",
-  "privacy.intro": "我们（合肥阿博木科技有限公司，品牌名 ArborM，以下简称“我们”）非常重视您的隐私。本政策说明 Echo 应用及相关网页在您使用过程中会收集哪些信息、如何使用和共享、保留多久，以及您拥有的权利。",
+  "privacy.intro": "我们（合肥阿博木科技有限责任公司，品牌名 ArborM，以下简称“我们”）非常重视您的隐私。本政策说明 Echo 应用及相关网页在您使用过程中会收集哪些信息、如何使用和共享、保留多久，以及您拥有的权利。",
   'privacy.s1_title': '1. 我们收集的信息',
   'privacy.s1_1_title': '1.1 您主动提供的信息',
   "privacy.s1_1_account": "账号信息：邮箱地址、用户 ID，以及您选择的登录方式。",
@@ -463,7 +463,7 @@ const zhTW: Record<string, string> = {
   'footer.terms': '服務條款',
   'footer.support': '幫助中心',
   'footer.delete_account': '刪除帳號',
-  'footer.copyright': '© 2026 合肥阿博木科技有限公司 版權所有',
+  'footer.copyright': '© 2026 合肥阿博木科技有限責任公司 版權所有',
 
   // Legal Layout
   'legal.back': '返回',
@@ -482,7 +482,7 @@ const zhTW: Record<string, string> = {
   'privacy.title': 'Echo 隱私政策',
   "privacy.effective_date": "2026-11-17",
   "privacy.version": "v1.7",
-  "privacy.intro": "我們（合肥阿博木科技有限公司，品牌名 ArborM，以下簡稱「我們」）非常重視您的隱私。本政策說明 Echo 應用程式及相關網頁在您使用過程中會收集哪些資訊、如何使用和分享、保留多久，以及您擁有的權利。",
+  "privacy.intro": "我們（合肥阿博木科技有限責任公司，品牌名 ArborM，以下簡稱「我們」）非常重視您的隱私。本政策說明 Echo 應用程式及相關網頁在您使用過程中會收集哪些資訊、如何使用和分享、保留多久，以及您擁有的權利。",
   'privacy.s1_title': '1. 我們收集的資訊',
   'privacy.s1_1_title': '1.1 您主動提供的資訊',
   "privacy.s1_1_account": "帳號資訊：電子郵件地址、使用者 ID，以及您選擇的登入方式。",
