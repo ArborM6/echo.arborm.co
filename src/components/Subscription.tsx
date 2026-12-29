@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { ChevronDown } from 'lucide-react';
 import { MountainDivider } from './MountainDivider';
@@ -10,11 +10,12 @@ export function Subscription() {
 
   const perks = [t('sub.perk1'), t('sub.perk2')];
 
+  const included = t('sub.included');
   const rows = [
-    { feature: t('sub.row_daily'), free: '✓', pro: '✓' },
-    { feature: t('sub.row_reading'), free: '✓', pro: '✓' },
-    { feature: t('sub.row_image'), free: t('sub.val_no_image'), pro: '✓' },
-    { feature: t('sub.row_manual'), free: t('sub.val_1'), pro: t('sub.val_3') }
+    [t('sub.row_monthly'), t('sub.free_count'), t('sub.pro_count')],
+    [t('sub.row_image'), t('sub.trial'), included],
+    [t('sub.row_daily'), included, included],
+    [t('sub.row_reading'), included, included],
   ];
 
   return (
@@ -25,7 +26,7 @@ export function Subscription() {
         background: 'var(--section-alt)'
       }}>
       
-      <div className="max-w-2xl mx-auto px-6 md:px-10 text-center">
+      <div className="max-w-2xl mx-auto px-3 sm:px-6 md:px-10 text-center">
         <motion.div
           initial={{
             opacity: 0,
@@ -61,7 +62,7 @@ export function Subscription() {
             {t('sub.desc_2')}
           </p>
           <p className="mt-5 font-song text-sm md:text-[15px] leading-[2] ink-faint italic">
-            {t('sub.poetic_1')}
+            {t('sub.poetic_1')}{' '}
             <br className="md:hidden" />
             {t('sub.poetic_2')}
           </p>
@@ -171,57 +172,35 @@ export function Subscription() {
               
                 <div className="mt-10 mx-auto max-w-xl text-left">
                   <div
-                  className="rounded-2xl overflow-hidden"
-                  style={{
-                    background: 'var(--paper)',
-                    border: '1px solid var(--hairline)'
-                  }}>
-                  
-                    {/* Header row */}
-                    <div
-                    className="grid grid-cols-[1.3fr_1fr_1fr] font-sans-cn text-[11px] tracking-[0.3em] ink-faint"
-                    style={{
-                      borderBottom: '1px solid var(--hairline-soft)'
-                    }}>
-                    
-                      <div className="px-5 py-4">{t('sub.col_feature')}</div>
-                      <div className="px-5 py-4 text-center">{t('sub.col_free')}</div>
-                      <div
-                      className="px-5 py-4 text-center"
-                      style={{
-                        color: 'var(--gold)'
-                      }}>
-                      
-                        {t('sub.col_pro')}
-                      </div>
-                    </div>
-                    {/* Rows */}
-                    {rows.map((r, i) =>
-                  <div
-                    key={r.feature}
-                    className="grid grid-cols-[1.3fr_1fr_1fr] items-center font-song text-[14px]"
-                    style={{
-                      borderBottom:
-                      i < rows.length - 1 ?
-                      '1px solid var(--hairline-soft)' :
-                      'none'
-                    }}>
-                    
-                        <div className="px-5 py-4 ink-text">{r.feature}</div>
-                        <div className="px-5 py-4 text-center ink-soft">
-                          {r.free}
-                        </div>
-                        <div
-                      className="px-5 py-4 text-center"
-                      style={{
-                        color: 'var(--gold)'
-                      }}>
-                      
-                          {r.pro}
-                        </div>
-                      </div>
-                  )}
+                    className="rounded-2xl overflow-hidden"
+                    style={{ background: 'var(--paper)', border: '1px solid var(--hairline)' }}>
+                    <table
+                      className="w-full table-fixed font-song text-[14px] leading-relaxed"
+                      aria-label={t('sub.expand')}
+                      aria-describedby="pro-usage-note">
+                      <thead className="font-sans-cn text-[12px] tracking-wide ink-faint">
+                        <tr>
+                          <th scope="col" className="w-[44%] px-2 sm:px-5 py-4 font-normal">{t('sub.col_feature')}</th>
+                          <th scope="col" className="px-1 py-4 text-center font-normal">{t('sub.col_free')}</th>
+                          <th scope="col" className="px-1 py-4 text-center font-normal" style={{ color: 'var(--gold)' }}>
+                            {t('sub.col_pro')}
+                          </th>
+                        </tr>
+                      </thead>
+                      <tbody>
+                        {rows.map(([feature, free, pro]) => (
+                          <tr key={feature} style={{ borderTop: '1px solid var(--hairline-soft)' }}>
+                            <th scope="row" className="px-2 sm:px-5 py-4 font-normal ink-text">{feature}</th>
+                            <td className="px-1 py-4 text-center ink-soft">{free}</td>
+                            <td className="px-1 py-4 text-center" style={{ color: 'var(--gold)' }}>{pro}</td>
+                          </tr>
+                        ))}
+                      </tbody>
+                    </table>
                   </div>
+                  <p id="pro-usage-note" className="mt-4 px-2 text-[14px] leading-relaxed ink-soft">
+                    {t('sub.note')}
+                  </p>
                 </div>
               </motion.div>
             }

@@ -1,4 +1,4 @@
-import React, { useRef } from 'react';
+import { useRef } from 'react';
 import { useScroll } from 'framer-motion';
 import { Apple, ArrowUpRight } from 'lucide-react';
 import { InkBackground } from './InkBackground';

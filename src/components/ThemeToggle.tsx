@@ -1,11 +1,15 @@
-import React, { useEffect, useState } from 'react';
+import { useEffect, useState } from 'react';
 import { Sun, Moon } from 'lucide-react';
 import { useLanguage } from '../i18n';
 type Theme = 'light' | 'dark';
 function getInitialTheme(): Theme {
   if (typeof window === 'undefined') return 'light';
-  const saved = window.localStorage.getItem('echo-theme') as Theme | null;
-  if (saved === 'light' || saved === 'dark') return saved;
+  try {
+    const saved = window.localStorage.getItem('echo-theme');
+    if (saved === 'light' || saved === 'dark') return saved;
+  } catch {
+    // The page remains usable if the browser disables local storage.
+  }
   return 'light';
 }
 export function ThemeToggle() {
@@ -26,7 +30,7 @@ export function ThemeToggle() {
       type="button"
       onClick={toggle}
       aria-label={isDark ? t('theme.to_light') : t('theme.to_dark')}
-      className="relative inline-flex items-center justify-center w-9 h-9 rounded-full ml-1 md:ml-2 transition-colors duration-500"
+      className="relative inline-flex items-center justify-center w-[44px] h-[44px] rounded-full transition-colors duration-500"
       style={{
         border: '1px solid var(--hairline)',
         color: 'var(--ink-soft)',

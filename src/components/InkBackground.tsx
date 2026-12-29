@@ -1,4 +1,3 @@
-import React from 'react';
 import { motion, useScroll, useTransform, MotionValue } from 'framer-motion';
 type Props = {
   variant?: 'hero' | 'soft';

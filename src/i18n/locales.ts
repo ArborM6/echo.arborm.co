@@ -1,4 +1,7 @@
-import type { Locale } from './LanguageContext';
+import type { Locale } from './language';
+
+// Keep the comparison and FAQs in sync with the monthly limits used by the app.
+const quota = { free: 30, pro: 100, guest: 30, guestDaily: 10, trial: 3 } as const;
 
 const zhCN: Record<string, string> = {
   // Nav
@@ -9,6 +12,8 @@ const zhCN: Record<string, string> = {
   'nav.company': '阿博木',
   'nav.company_aria': '访问阿博木公司主页',
   'nav.brand_aria': '回响 Echo · 回到顶部',
+  'nav.menu': '导航菜单',
+  'nav.language': '切换语言',
 
   // Hero
   'hero.subtitle': 'ECHO · 回 响',
@@ -66,24 +71,26 @@ const zhCN: Record<string, string> = {
   // Subscription
   'sub.label': 'ECHO · PRO',
   'sub.title': '若你愿意走得更远一些',
-  'sub.desc_1': '诗笺、主题、译文、小组件与统计全部免费；',
-  'sub.desc_2': 'Pro 解锁 AI 定制配图，以及每日更多手动额度。',
+  'sub.desc_1': '诗笺、主题、译文、小组件和统计都可免费使用。',
+  'sub.desc_2': `免费账号每月可写 ${quota.free} 首，Pro 每月可写 ${quota.pro} 首。`,
   'sub.poetic_1': '像在山中多备一盏灯，',
   'sub.poetic_2': '让长夜里的字句，仍能温柔地落下。',
-  'sub.perk1': 'AI 配图生成',
-  'sub.perk2': '更多手动额度',
+  'sub.perk1': '多种 AI 配图风格',
+  'sub.perk2': `每月 ${quota.pro} 首诗`,
   'sub.expand': '了解 Pro',
   'sub.collapse': '收起对比',
   'sub.col_feature': '功能',
   'sub.col_free': '免费',
   'sub.col_pro': 'PRO',
-  'sub.row_daily': '每日定时推送',
+  'sub.row_daily': '自选每日一诗',
   'sub.row_reading': '七款诗笺、主题与三语译文',
-  'sub.row_image': 'AI 配图生成',
-  'sub.row_manual': '每日手动额度',
-  'sub.val_no_image': '—',
-  'sub.val_1': '1 次',
-  'sub.val_3': '3 次',
+  'sub.row_image': 'AI 配图',
+  'sub.row_monthly': '每月写作',
+  'sub.trial': `每月试用 ${quota.trial} 次`,
+  'sub.free_count': `${quota.free} 首`,
+  'sub.pro_count': `${quota.pro} 首`,
+  'sub.included': '包含',
+  'sub.note': '手动、拍照和定时写诗共用月额度，每月 1 日 UTC 零点刷新。每日一诗默认关闭，登录后可自行开启。',
 
   // FAQ
   'faq.label': 'FAQ',
@@ -91,13 +98,13 @@ const zhCN: Record<string, string> = {
   'faq.q1': '回响的诗是如何生成的？',
   'faq.a1': '结合城市天气、节气历法、今日新闻、历史上的今天与你的偏好写就。点开诗下的「灵感来源」，即可看到当次参考素材。',
   'faq.q2': '支持哪些文体与自定义？',
-  'faq.a2': '支持唐诗、宋词、白话诗、散文、家书五种文体与简繁英三语译文；内置四款主题、手写楷书、七款诗笺及翻书动效。',
+  'faq.a2': '文体随写作语言而变。中文可以写唐诗、宋词、打油诗、白话诗、散文或家书。英文也能写散文和家书，还可选自由诗、押韵诗或五行幽默诗。还可切换简繁英译文、字体、诗笺与主题。',
   'faq.q3': '不注册账号可以用吗？',
-  'faq.a3': '可以。打开即可读精选诗、体验每日生成并使用小组件；之后登录可一键导入本机诗歌。',
+  'faq.a3': `可以。游客在这台设备上每月可写 ${quota.guest} 首，每天最多 ${quota.guestDaily} 首，每月还可试用 ${quota.trial} 次 AI 配图。游客和免费账号的配图次数独立计算。登录后可选择导入本机作品。`,
   'faq.q4': '位置与设备状态安全吗？',
   'faq.a4': '仅经你单独同意后才会采集，随时可在设置中撤回并清除服务端记录。无广告，不出售个人数据。',
   'faq.q5': 'Echo Pro 包含什么？',
-  'faq.a5': '阅读、诗笺、主题、译文、小组件与统计全部免费；Pro 仅用于解锁 AI 配图与每日 3 次手动额度，可在商店随时取消。',
+  'faq.a5': `免费账号每月可写 ${quota.free} 首，试用 ${quota.trial} 次 AI 配图。Pro 每月可写 ${quota.pro} 首，包含 AI 配图。手动、拍照和自愿开启的每日一诗共用月额度，每月 1 日按 UTC 刷新。可随时在原购买商店取消订阅。`,
 
   // Footer
   'footer.slogan_1': '在合适的时间，',
@@ -364,6 +371,8 @@ const zhTW: Record<string, string> = {
   'nav.company': '阿博木',
   'nav.company_aria': '訪問阿博木公司主頁',
   'nav.brand_aria': '回響 Echo · 回到頂部',
+  'nav.menu': '導覽選單',
+  'nav.language': '切換語言',
 
   // Hero
   'hero.subtitle': 'ECHO · 回 響',
@@ -421,24 +430,26 @@ const zhTW: Record<string, string> = {
   // Subscription
   'sub.label': 'ECHO · PRO',
   'sub.title': '若你願意走得更遠一些',
-  'sub.desc_1': '詩箋、主題、譯文、小工具與統計全部免費；',
-  'sub.desc_2': 'Pro 解鎖 AI 客製配圖，以及每日更多手動額度。',
+  'sub.desc_1': '詩箋、主題、譯文、小工具和統計都可免費使用。',
+  'sub.desc_2': `免費帳號每月可寫 ${quota.free} 首，Pro 每月可寫 ${quota.pro} 首。`,
   'sub.poetic_1': '像在山中多備一盞燈，',
   'sub.poetic_2': '讓長夜裡的字句，仍能溫柔地落下。',
-  'sub.perk1': 'AI 配圖生成',
-  'sub.perk2': '更多手動額度',
+  'sub.perk1': '多種 AI 配圖風格',
+  'sub.perk2': `每月 ${quota.pro} 首詩`,
   'sub.expand': '了解 Pro',
   'sub.collapse': '收起對比',
   'sub.col_feature': '功能',
   'sub.col_free': '免費',
   'sub.col_pro': 'PRO',
-  'sub.row_daily': '每日定時推播',
+  'sub.row_daily': '自選每日一詩',
   'sub.row_reading': '七款詩箋、主題與三語譯文',
-  'sub.row_image': 'AI 配圖生成',
-  'sub.row_manual': '每日手動額度',
-  'sub.val_no_image': '—',
-  'sub.val_1': '1 次',
-  'sub.val_3': '3 次',
+  'sub.row_image': 'AI 配圖',
+  'sub.row_monthly': '每月寫作',
+  'sub.trial': `每月試用 ${quota.trial} 次`,
+  'sub.free_count': `${quota.free} 首`,
+  'sub.pro_count': `${quota.pro} 首`,
+  'sub.included': '包含',
+  'sub.note': '手動、拍照和定時寫詩共用月額度，每月 1 日 UTC 零時重設。每日一詩預設關閉，登入後可自行開啟。',
 
   // FAQ
   'faq.label': 'FAQ',
@@ -446,13 +457,13 @@ const zhTW: Record<string, string> = {
   'faq.q1': '回響的詩是如何生成的？',
   'faq.a1': '結合城市天氣、節氣曆法、今日新聞、歷史上的今天與你的偏好寫就。點開詩下的「靈感來源」，即可看到當次參考素材。',
   'faq.q2': '支援哪些文體與自訂？',
-  'faq.a2': '支援唐詩、宋詞、白話詩、散文、家書五種文體與簡繁英三語譯文；內建四款主題、手寫楷書、七款詩箋及翻書動效。',
+  'faq.a2': '文體隨寫作語言而變。中文可以寫唐詩、宋詞、打油詩、白話詩、散文或家書。英文也能寫散文和家書，還可選自由詩、押韻詩或五行幽默詩。還可切換簡繁英譯文、字型、詩箋與主題。',
   'faq.q3': '不註冊帳號可以用嗎？',
-  'faq.a3': '可以。開啟即可讀精選詩、體驗每日生成並使用小工具；之後登入可一鍵匯入本機詩歌。',
+  'faq.a3': `可以。訪客在這台裝置上每月可寫 ${quota.guest} 首，每天最多 ${quota.guestDaily} 首，每月還可試用 ${quota.trial} 次 AI 配圖。訪客與免費帳號的配圖次數分開計算。登入後可選擇匯入本機作品。`,
   'faq.q4': '位置與裝置狀態安全嗎？',
   'faq.a4': '僅經你單獨同意後才會收集，隨時可在設定中撤回並清除伺服器記錄。無廣告，不出售個人資料。',
   'faq.q5': 'Echo Pro 包含什麼？',
-  'faq.a5': '閱讀、詩箋、主題、譯文、小工具與統計全部免費；Pro 僅用於解鎖 AI 配圖與每日 3 次手動額度，可在商店隨時取消。',
+  'faq.a5': `免費帳號每月可寫 ${quota.free} 首，試用 ${quota.trial} 次 AI 配圖。Pro 每月可寫 ${quota.pro} 首，包含 AI 配圖。手動、拍照和自行開啟的每日一詩共用月額度，每月 1 日按 UTC 重設。可隨時在原購買商店取消訂閱。`,
 
   // Footer
   'footer.slogan_1': '在合適的時間，',
@@ -719,6 +730,8 @@ const en: Record<string, string> = {
   'nav.company': 'Arbor M.',
   'nav.company_aria': 'Visit Arbor M. homepage',
   'nav.brand_aria': 'Echo · Back to top',
+  'nav.menu': 'Navigation menu',
+  'nav.language': 'Switch language',
 
   // Hero
   'hero.subtitle': 'ECHO · 回 响',
@@ -776,24 +789,26 @@ const en: Record<string, string> = {
   // Subscription
   'sub.label': 'ECHO · PRO',
   'sub.title': 'For those who wish to go a little further',
-  'sub.desc_1': 'Papers, themes, translations, widgets, and stats are all free.',
-  'sub.desc_2': 'Pro unlocks AI artwork and more daily manual generations.',
+  'sub.desc_1': 'Papers, themes, translations, widgets, and stats are free.',
+  'sub.desc_2': `Write up to ${quota.free} poems a month for free, or ${quota.pro} with Pro.`,
   'sub.poetic_1': 'Like keeping an extra lantern in the mountains,',
   'sub.poetic_2': 'so words can still fall gently through the long night.',
-  'sub.perk1': 'AI Artwork Generation',
-  'sub.perk2': 'More Manual Quota',
+  'sub.perk1': 'AI illustration styles',
+  'sub.perk2': `${quota.pro} poems a month`,
   'sub.expand': 'Learn about Pro',
   'sub.collapse': 'Collapse',
   'sub.col_feature': 'Feature',
   'sub.col_free': 'Free',
   'sub.col_pro': 'PRO',
-  'sub.row_daily': 'Daily Scheduled Delivery',
+  'sub.row_daily': 'Optional daily poem',
   'sub.row_reading': '7 Papers, Themes & Translations',
-  'sub.row_image': 'AI Artwork Generation',
-  'sub.row_manual': 'Daily Manual Quota',
-  'sub.val_no_image': '—',
-  'sub.val_1': '1 / day',
-  'sub.val_3': '3 / day',
+  'sub.row_image': 'AI artwork',
+  'sub.row_monthly': 'Poems per month',
+  'sub.trial': `${quota.trial} trials a month`,
+  'sub.free_count': `${quota.free}`,
+  'sub.pro_count': `${quota.pro}`,
+  'sub.included': 'Included',
+  'sub.note': 'Manual, photo, and scheduled poems share one limit, which resets on the first of each month at midnight UTC. Daily poems are off by default. Sign in to turn them on.',
 
   // FAQ
   'faq.label': 'FAQ',
@@ -801,13 +816,13 @@ const en: Record<string, string> = {
   'faq.q1': 'How are poems generated?',
   'faq.a1': 'From your local weather, solar terms, news, On This Day history, and preferences. Tap "Inspiration Sources" below a poem to see what shaped it.',
   'faq.q2': 'What styles and themes are supported?',
-  'faq.a2': 'Tang poetry, Song lyrics, modern verse, prose, and letters, with Chinese/English translations, four themes, kai calligraphy, seven papers, and page-curl turns.',
+  'faq.a2': 'Styles depend on the writing language. In English, choose free verse, rhymed verse, or a limerick. Chinese options include Tang and Song forms, modern verse, and playful verse. Both languages support prose and letters. You can also change the translation, typeface, paper, and theme.',
   'faq.q3': 'Can I use Echo without signing up?',
-  'faq.a3': 'Yes. Browse curated poems, generate daily, and use widgets right away. Sign in later anytime to import your local poems.',
+  'faq.a3': `Yes. Guests can write ${quota.guest} poems per device each month, up to ${quota.guestDaily} a day, and try ${quota.trial} AI illustrations a month. Guest and free account illustration trials are counted separately. Sign in to import poems from this device.`,
   'faq.q4': 'Is my location and device data private?',
   'faq.a4': 'Only collected after your explicit consent, and you can revoke it anytime in Settings to erase server records. Ad-free, and never sold.',
   'faq.q5': 'What does Echo Pro include?',
-  'faq.a5': 'Reading, papers, themes, translations, widgets, and stats are all free. Pro unlocks AI artwork and 3 daily manual generations, cancelable anytime in the store.',
+  'faq.a5': `Free accounts get ${quota.free} poems and ${quota.trial} AI illustration trials each month. Pro includes ${quota.pro} poems a month and AI artwork. Manual, photo, and optional daily poems share the same limit. It resets on the first of each month at midnight UTC. Cancel anytime in the store where you subscribed.`,
 
   // Footer
   'footer.slogan_1': 'At the right time,',

@@ -1,6 +1,6 @@
-import React, { createContext, useContext, useState, useEffect, useCallback } from 'react';
-
-export type Locale = 'zh-CN' | 'zh-TW' | 'en';
+import { useState, useEffect, useCallback, useMemo, type ReactNode } from 'react';
+import { LanguageContext, type Locale } from './language';
+import { translations } from './locales';
 
 const STORAGE_KEY = 'echo-lang';
 
@@ -30,24 +30,7 @@ function getInitialLocale(): Locale {
   return detectBrowserLocale();
 }
 
-type LanguageContextValue = {
-  locale: Locale;
-  setLocale: (l: Locale) => void;
-  t: (key: string) => string;
-};
-
-const LanguageContext = createContext<LanguageContextValue>({
-  locale: 'zh-CN',
-  setLocale: () => undefined,
-  t: (k) => k,
-});
-
-export const useLanguage = () => useContext(LanguageContext);
-
-// We lazy-import the translations to keep this file small
-import { translations } from './locales';
-
-export function LanguageProvider({ children }: { children: React.ReactNode }) {
+export function LanguageProvider({ children }: { children: ReactNode }) {
   const [locale, setLocaleState] = useState<Locale>(getInitialLocale);
 
   const setLocale = useCallback((l: Locale) => {
@@ -60,22 +43,17 @@ export function LanguageProvider({ children }: { children: React.ReactNode }) {
   }, []);
 
   useEffect(() => {
-    // Update html lang attribute
-    const langMap: Record<Locale, string> = {
-      'zh-CN': 'zh-CN',
-      'zh-TW': 'zh-TW',
-      'en': 'en',
-    };
-    document.documentElement.lang = langMap[locale];
+    document.documentElement.lang = locale;
   }, [locale]);
 
-  const t = useCallback((key: string): string => {
-    const dict = translations[locale];
-    return (dict as Record<string, string>)[key] || key;
-  }, [locale]);
+  const value = useMemo(() => ({
+    locale,
+    setLocale,
+    t: (key: string) => translations[locale][key] ?? key,
+  }), [locale, setLocale]);
 
   return (
-    <LanguageContext.Provider value={{ locale, setLocale, t }}>
+    <LanguageContext.Provider value={value}>
       {children}
     </LanguageContext.Provider>
   );
