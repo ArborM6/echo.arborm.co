@@ -27,7 +27,7 @@ export function LegalLayout({ title, updatedAt, children, label, noIndex, versio
         meta.name = 'robots';
         document.head.appendChild(meta);
       }
-      meta.content = 'noindex';
+      meta.content = 'noindex,nofollow';
       return () => {
         if (meta && meta.parentNode) meta.parentNode.removeChild(meta);
       };
@@ -50,8 +50,8 @@ export function LegalLayout({ title, updatedAt, children, label, noIndex, versio
           borderBottom: '1px solid var(--hairline-soft)'
         }}>
         
-        <div className="max-w-4xl mx-auto px-6 md:px-10 py-3 md:py-3.5 flex items-center justify-between">
-          <Link to="/" className="flex items-center gap-3">
+        <div className="max-w-4xl mx-auto px-4 sm:px-6 md:px-10 py-3 md:py-3.5 flex items-center justify-between">
+          <Link reloadDocument to="/" className="flex items-center gap-3">
             <span
               className="inline-flex items-center justify-center w-[26px] h-[26px] rounded-full overflow-hidden"
               style={{
@@ -67,13 +67,13 @@ export function LegalLayout({ title, updatedAt, children, label, noIndex, versio
             </span>
             <span className="flex items-baseline gap-2">
               <span className="brand-script text-3xl ink-text">回响</span>
-              <span className="font-sans-cn text-[11px] tracking-[0.3em] ink-faint uppercase">
+              <span className="hidden min-[400px]:inline font-sans-cn text-[11px] tracking-[0.3em] ink-faint uppercase">
                 Echo
               </span>
             </span>
           </Link>
           <nav className="flex items-center gap-2" aria-label={t('legal.back')}>
-            <Link
+            <Link reloadDocument
               to="/"
               className="inline-flex items-center gap-1 font-song text-sm ink-soft hover:ink-text transition-colors duration-500">
               

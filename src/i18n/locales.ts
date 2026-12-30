@@ -1,4 +1,4 @@
-import type { Locale } from './LanguageContext';
+import type { Locale } from './language';
 
 const zhCN: Record<string, string> = {
   // Nav
@@ -13,8 +13,10 @@ const zhCN: Record<string, string> = {
   // Hero
   'hero.subtitle': 'ECHO · 回 响',
   'hero.title': '让每一次提醒，都有诗意',
-  'hero.desc_1': '把此刻的天气、节气与生活片刻，',
-  'hero.desc_2': '落成一页安静的诗。',
+  'guide.photo-poem': '拍照写诗指南',
+  'guide.daily-poem': '每日一诗与桌面小组件',
+  'hero.desc_1': '拍下一场雨，或选一张旧照，',
+  'hero.desc_2': '让回响用 AI 为眼前的风景写一首诗。',
   'hero.ios_aria': '在 App Store 下载 iOS 版',
   'hero.app_store_label': 'App Store',
   'hero.android_label': 'Google Play',
@@ -67,7 +69,7 @@ const zhCN: Record<string, string> = {
   'sub.label': 'ECHO · PRO',
   'sub.title': '若你愿意走得更远一些',
   'sub.desc_1': '诗笺、主题、译文、小组件与统计全部免费；',
-  'sub.desc_2': 'Pro 解锁 AI 定制配图，以及每日更多手动额度。',
+  'sub.desc_2': 'Pro 提供 AI 定制配图和更多写作额度。',
   'sub.poetic_1': '像在山中多备一盏灯，',
   'sub.poetic_2': '让长夜里的字句，仍能温柔地落下。',
   'sub.perk1': 'AI 配图生成',
@@ -97,7 +99,7 @@ const zhCN: Record<string, string> = {
   'faq.q4': '位置与设备状态安全吗？',
   'faq.a4': '仅经你单独同意后才会采集，随时可在设置中撤回并清除服务端记录。无广告，不出售个人数据。',
   'faq.q5': 'Echo Pro 包含什么？',
-  'faq.a5': '阅读、诗笺、主题、译文、小组件与统计全部免费；Pro 仅用于解锁 AI 配图与每日 3 次手动额度，可在商店随时取消。',
+  'faq.a5': '阅读、诗笺、主题、译文、小组件与统计全部免费；Pro 提供 AI 配图和更多写作额度，具体额度以 App 内显示为准。可在原购买商店取消订阅。',
 
   // Footer
   'footer.slogan_1': '在合适的时间，',
@@ -368,8 +370,10 @@ const zhTW: Record<string, string> = {
   // Hero
   'hero.subtitle': 'ECHO · 回 響',
   'hero.title': '讓每一次提醒，都有詩意',
-  'hero.desc_1': '把此刻的天氣、節氣與生活片刻，',
-  'hero.desc_2': '落成一頁安靜的詩。',
+  'guide.photo-poem': '拍照寫詩指南',
+  'guide.daily-poem': '每日一詩與桌面小工具',
+  'hero.desc_1': '拍下一場雨，或選一張舊照，',
+  'hero.desc_2': '讓回響用 AI 為眼前的風景寫一首詩。',
   'hero.ios_aria': '從 App Store 下載 iOS 版',
   'hero.app_store_label': 'App Store',
   'hero.android_label': 'Google Play',
@@ -422,7 +426,7 @@ const zhTW: Record<string, string> = {
   'sub.label': 'ECHO · PRO',
   'sub.title': '若你願意走得更遠一些',
   'sub.desc_1': '詩箋、主題、譯文、小工具與統計全部免費；',
-  'sub.desc_2': 'Pro 解鎖 AI 客製配圖，以及每日更多手動額度。',
+  'sub.desc_2': 'Pro 提供 AI 客製配圖和更多寫作額度。',
   'sub.poetic_1': '像在山中多備一盞燈，',
   'sub.poetic_2': '讓長夜裡的字句，仍能溫柔地落下。',
   'sub.perk1': 'AI 配圖生成',
@@ -452,7 +456,7 @@ const zhTW: Record<string, string> = {
   'faq.q4': '位置與裝置狀態安全嗎？',
   'faq.a4': '僅經你單獨同意後才會收集，隨時可在設定中撤回並清除伺服器記錄。無廣告，不出售個人資料。',
   'faq.q5': 'Echo Pro 包含什麼？',
-  'faq.a5': '閱讀、詩箋、主題、譯文、小工具與統計全部免費；Pro 僅用於解鎖 AI 配圖與每日 3 次手動額度，可在商店隨時取消。',
+  'faq.a5': '閱讀、詩箋、主題、譯文、小工具與統計全部免費；Pro 提供 AI 配圖和更多寫作額度，實際額度以 App 內顯示為準。可在原購買商店取消訂閱。',
 
   // Footer
   'footer.slogan_1': '在合適的時間，',
@@ -723,8 +727,10 @@ const en: Record<string, string> = {
   // Hero
   'hero.subtitle': 'ECHO · 回 响',
   'hero.title': 'Every reminder, with a touch of poetry',
-  'hero.desc_1': 'Turning today’s weather, seasons, and quiet moments',
-  'hero.desc_2': 'into a single page of poetry.',
+  'guide.photo-poem': 'How to turn a photo into a poem',
+  'guide.daily-poem': 'Daily poems and home screen widgets',
+  'hero.desc_1': 'Turn a photo into a poem with AI, ',
+  'hero.desc_2': 'or let today’s weather inspire a few lines.',
   'hero.ios_aria': 'Download for iOS on the App Store',
   'hero.app_store_label': 'App Store',
   'hero.android_label': 'Google Play',
@@ -777,7 +783,7 @@ const en: Record<string, string> = {
   'sub.label': 'ECHO · PRO',
   'sub.title': 'For those who wish to go a little further',
   'sub.desc_1': 'Papers, themes, translations, widgets, and stats are all free.',
-  'sub.desc_2': 'Pro unlocks AI artwork and more daily manual generations.',
+  'sub.desc_2': 'Pro includes AI artwork and a higher writing allowance.',
   'sub.poetic_1': 'Like keeping an extra lantern in the mountains,',
   'sub.poetic_2': 'so words can still fall gently through the long night.',
   'sub.perk1': 'AI Artwork Generation',
@@ -807,7 +813,7 @@ const en: Record<string, string> = {
   'faq.q4': 'Is my location and device data private?',
   'faq.a4': 'Only collected after your explicit consent, and you can revoke it anytime in Settings to erase server records. Ad-free, and never sold.',
   'faq.q5': 'What does Echo Pro include?',
-  'faq.a5': 'Reading, papers, themes, translations, widgets, and stats are all free. Pro unlocks AI artwork and 3 daily manual generations, cancelable anytime in the store.',
+  'faq.a5': 'Reading, papers, themes, translations, widgets, and stats are all free. Pro includes AI artwork and a higher writing allowance. Check the app for your current limit. You can cancel through the store where you subscribed.',
 
   // Footer
   'footer.slogan_1': 'At the right time,',

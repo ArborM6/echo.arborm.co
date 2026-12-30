@@ -1,5 +1,5 @@
-import React, { useState } from 'react';
-import { motion, AnimatePresence } from 'framer-motion';
+import { useState } from 'react';
+import { motion } from 'framer-motion';
 import { ChevronDown } from 'lucide-react';
 import { MountainDivider } from './MountainDivider';
 import { useLanguage } from '../i18n';
@@ -167,35 +167,17 @@ export function FAQ() {
                   </motion.span>
                 </button>
 
-                <AnimatePresence initial={false}>
-                  {isOpen &&
-                  <motion.div
-                    key="content"
-                    id={`faq-panel-${i}`}
-                    initial={{
-                      height: 0,
-                      opacity: 0
-                    }}
-                    animate={{
-                      height: 'auto',
-                      opacity: 1
-                    }}
-                    exit={{
-                      height: 0,
-                      opacity: 0
-                    }}
-                    transition={{
-                      duration: 0.6,
-                      ease: [0.22, 1, 0.36, 1]
-                    }}
-                    className="overflow-hidden">
-                    
-                      <p className="pb-7 pr-10 font-song text-[15px] leading-[2.1] ink-soft">
-                        {it.a}
-                      </p>
-                    </motion.div>
-                  }
-                </AnimatePresence>
+                <motion.div
+                  id={`faq-panel-${i}`}
+                  aria-hidden={!isOpen}
+                  initial={false}
+                  animate={{ height: isOpen ? 'auto' : 0, opacity: isOpen ? 1 : 0 }}
+                  transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
+                  className="overflow-hidden">
+                  <p className="pb-7 pr-10 font-song text-[15px] leading-[2.1] ink-soft">
+                    {it.a}
+                  </p>
+                </motion.div>
               </motion.li>);
 
           })}

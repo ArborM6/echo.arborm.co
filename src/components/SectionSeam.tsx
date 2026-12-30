@@ -1,4 +1,3 @@
-import React from 'react';
 /**
  * Subtle breath between major page sections.
  * Just a single ultra-thin line fading at both ends — no ornament,

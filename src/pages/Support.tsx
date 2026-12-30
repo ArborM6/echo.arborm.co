@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { ChevronDown, Mail, ExternalLink } from 'lucide-react';
 import { LegalLayout } from '../components/LegalLayout';
@@ -125,19 +125,19 @@ export function Support() {
       <h2>{t('support.links_title')}</h2>
       <ul>
         <li>
-          <Link to="/privacy">
+          <Link reloadDocument to="/privacy">
             <ExternalLink className="inline w-4 h-4 mr-1" style={{ verticalAlign: '-2px' }} />
             {t('support.link_privacy')}
           </Link>
         </li>
         <li>
-          <Link to="/terms">
+          <Link reloadDocument to="/terms">
             <ExternalLink className="inline w-4 h-4 mr-1" style={{ verticalAlign: '-2px' }} />
             {t('support.link_terms')}
           </Link>
         </li>
         <li>
-          <Link to="/delete-account">
+          <Link reloadDocument to="/delete-account">
             <ExternalLink className="inline w-4 h-4 mr-1" style={{ verticalAlign: '-2px' }} />
             {t('support.link_delete')}
           </Link>

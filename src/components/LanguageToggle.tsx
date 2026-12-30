@@ -1,15 +1,12 @@
-import React, { useState, useRef, useEffect } from 'react';
+import { useState, useRef, useEffect } from 'react';
 import { Globe } from 'lucide-react';
-import { useLanguage, type Locale } from '../i18n';
+import { languages, locales } from '../site';
+import { useLanguage } from '../i18n';
 
-const options: { value: Locale; label: string }[] = [
-  { value: 'zh-CN', label: '简体中文' },
-  { value: 'zh-TW', label: '繁體中文' },
-  { value: 'en', label: 'English' },
-];
+const options = locales.map(value => ({ value, label: languages[value].label }));
 
 export function LanguageToggle() {
-  const { locale, setLocale } = useLanguage();
+  const { locale, preferred, setLocale } = useLanguage();
   const [open, setOpen] = useState(false);
   const ref = useRef<HTMLDivElement>(null);
 
@@ -25,6 +22,13 @@ export function LanguageToggle() {
 
   return (
     <div ref={ref} className="relative inline-flex">
+      {preferred && preferred !== locale && (
+        <button type="button" className="ml-1 text-sm ink-soft"
+          lang={preferred} onClick={() => setLocale(preferred)}>
+          <span className="hidden sm:inline">{languages[preferred].label}</span>
+          <span className="sm:hidden">{{ 'zh-CN': '简', 'zh-TW': '繁', en: 'EN' }[preferred]}</span>
+        </button>
+      )}
       <button
         type="button"
         onClick={() => setOpen((v) => !v)}

@@ -1,4 +1,4 @@
-import React from 'react';
+import { Link } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import {
   Mountain,
@@ -18,7 +18,9 @@ export function Features() {
     {
       icon: <Mountain className="w-5 h-5" strokeWidth={1.3} />,
       title: t('features.item1_title'),
-      desc: t('features.item1_desc')
+      desc: t('features.item1_desc'),
+      guide: '/photo-poem',
+      link: t('guide.photo-poem')
     },
     {
       icon: <ScrollText className="w-5 h-5" strokeWidth={1.3} />,
@@ -38,7 +40,9 @@ export function Features() {
     {
       icon: <LayoutGrid className="w-5 h-5" strokeWidth={1.3} />,
       title: t('features.item5_title'),
-      desc: t('features.item5_desc')
+      desc: t('features.item5_desc'),
+      guide: '/daily-poem',
+      link: t('guide.daily-poem')
     },
     {
       icon: <BookOpen className="w-5 h-5" strokeWidth={1.3} />,
@@ -131,6 +135,11 @@ export function Features() {
                 {f.title}
               </h3>
               <p className="font-song text-sm leading-[2] ink-soft">{f.desc}</p>
+              {f.guide && (
+                <Link reloadDocument to={f.guide} className="inline-block mt-4 text-sm font-song ink-text underline underline-offset-4 decoration-[var(--gold)]">
+                  {f.link} <span aria-hidden="true">↗</span>
+                </Link>
+              )}
             </motion.div>
           ))}
         </div>

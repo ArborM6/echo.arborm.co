@@ -1,4 +1,4 @@
-import React, { useRef, useState } from 'react';
+import { useRef, useState } from 'react';
 import { motion, useScroll, AnimatePresence } from 'framer-motion';
 import { PhoneMockup } from './PhoneMockup';
 import { InkBackground } from './InkBackground';

@@ -4,11 +4,22 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
-    <title>回响 Echo — 让每一次提醒，都有诗意</title>
-    <meta name="description" content="回响是一款支持 iOS 与 Android 的诗意阅读应用，融合天气、节气历法、今日新闻与生活片刻，以七款东方诗笺与墨韵手写楷书呈献每日诗句。支持简繁英三语、免登录体验、无广告。" />
-    <meta name="keywords" content="回响, Echo, iOS, Android, 诗歌, 唐诗, 宋词, 诗笺, 墨韵, 提醒, 天气, 节气, Arbor M" />
-    <meta name="author" content="Arbor M." />
+    <!-- page-head -->
     <meta name="theme-color" content="#F5F1EB" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
+    <script>
+      try {
+        if (localStorage.getItem('echo-theme') === 'dark') document.documentElement.dataset.theme = 'dark'
+      } catch {}
+    </script>
+    <noscript>
+      <style>
+        #root [style*="opacity:0"] { opacity: 1 !important; transform: none !important }
+        #root .faq-answer, #root [id^="faq-panel-"] { max-height: none !important; height: auto !important }
+      </style>
+    </noscript>
 
     <!-- Favicon -->
     <link rel="icon" href="/favicon.ico" sizes="any" />
@@ -16,21 +27,6 @@
     <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png" />
     <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
     <link rel="manifest" href="/site.webmanifest" />
-
-    <!-- Open Graph -->
-    <meta property="og:type" content="website" />
-    <meta property="og:url" content="https://echo.arborm.co/" />
-    <meta property="og:title" content="回响 Echo — 让每一次提醒，都有诗意" />
-    <meta property="og:description" content="融合天气、节气历法、今日新闻与生活片刻，以东方诗笺与墨韵手写呈献每日诗句。支持 iOS 与 Android，简繁英三语，无广告。" />
-    <meta property="og:image" content="https://echo.arborm.co/logo-square.png" />
-    <meta property="og:locale" content="zh_CN" />
-    <meta property="og:site_name" content="回响 Echo" />
-
-    <!-- Twitter Card -->
-    <meta name="twitter:card" content="summary" />
-    <meta name="twitter:title" content="回响 Echo — 让每一次提醒，都有诗意" />
-    <meta name="twitter:description" content="融合天气、节气历法、今日新闻与生活片刻，以东方诗笺与墨韵手写呈献每日诗句。支持 iOS 与 Android，简繁英三语，无广告。" />
-    <meta name="twitter:image" content="https://echo.arborm.co/logo-square.png" />
   </head>
   <body>
     <div id="root"></div>

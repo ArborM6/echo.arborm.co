@@ -1,27 +1,24 @@
-import React from 'react';
 import './index.css';
-import { render } from 'react-dom';
+import { createRoot, hydrateRoot } from 'react-dom/client';
 import { BrowserRouter } from 'react-router-dom';
 import { Analytics } from '@vercel/analytics/react';
 import { SpeedInsights } from '@vercel/speed-insights/react';
 import { App } from './App';
 import { LanguageProvider } from './i18n';
-// Apply saved theme before first paint to avoid flash
-try {
-  const saved = window.localStorage.getItem('echo-theme');
-  if (saved === 'dark' || saved === 'light') {
-    document.documentElement.setAttribute('data-theme', saved);
-  }
-} catch {
-  // Continue with the default theme when local storage is unavailable.
-}
-render(
-  <BrowserRouter>
-    <LanguageProvider>
+import { confirmation, languages, localeFromPath } from './site';
+
+const path = window.location.pathname.replace(/\/+$/, '') || '/';
+const locale = localeFromPath(path);
+const root = document.getElementById('root');
+if (!root) throw new Error('Missing root element');
+const app = (
+  <BrowserRouter basename={languages[locale].base}>
+    <LanguageProvider initialLocale={locale}>
       <App />
-      <Analytics />
-      <SpeedInsights />
+      {path !== confirmation && <><Analytics /><SpeedInsights /></>}
     </LanguageProvider>
-  </BrowserRouter>,
-  document.getElementById('root')
+  </BrowserRouter>
 );
+
+if (root.hasChildNodes()) hydrateRoot(root, app);
+else createRoot(root).render(app);

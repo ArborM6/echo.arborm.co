@@ -1,81 +1,50 @@
-import React, { createContext, useContext, useState, useEffect, useCallback } from 'react';
-
-export type Locale = 'zh-CN' | 'zh-TW' | 'en';
+import { useState, useEffect, type ReactNode } from 'react';
+import { useLocation } from 'react-router-dom';
+import { confirmation, localizedPath } from '../site';
+import { translations } from './locales';
+import { LanguageContext, type Locale } from './language';
 
 const STORAGE_KEY = 'echo-lang';
 
-function detectBrowserLocale(): Locale {
+function preferredLocale(): Locale {
   try {
-    const langs = navigator.languages || [navigator.language];
-    for (const lang of langs) {
-      const l = lang.toLowerCase();
-      if (l === 'zh-tw' || l === 'zh-hant' || l.startsWith('zh-hant')) return 'zh-TW';
-      if (l === 'zh-cn' || l === 'zh-hans' || l.startsWith('zh-hans') || l === 'zh') return 'zh-CN';
-      if (l.startsWith('en')) return 'en';
-    }
-  } catch {
-    // Fall back when browser language detection is unavailable.
+    const saved = localStorage.getItem(STORAGE_KEY);
+    if (saved === 'zh-CN' || saved === 'zh-TW' || saved === 'en') return saved;
+  } catch { /* Private browsing may disable storage. */ }
+  for (const lang of navigator.languages || [navigator.language]) {
+    if (/^zh-(tw|hk|mo|hant)/i.test(lang)) return 'zh-TW';
+    if (/^zh/i.test(lang)) return 'zh-CN';
+    if (/^en/i.test(lang)) return 'en';
   }
   return 'zh-CN';
 }
 
-function getInitialLocale(): Locale {
-  if (typeof window === 'undefined') return 'zh-CN';
-  try {
-    const saved = window.localStorage.getItem(STORAGE_KEY) as Locale | null;
-    if (saved === 'zh-CN' || saved === 'zh-TW' || saved === 'en') return saved;
-  } catch {
-    // Fall back when local storage is unavailable.
-  }
-  return detectBrowserLocale();
-}
-
-type LanguageContextValue = {
-  locale: Locale;
-  setLocale: (l: Locale) => void;
-  t: (key: string) => string;
-};
-
-const LanguageContext = createContext<LanguageContextValue>({
-  locale: 'zh-CN',
-  setLocale: () => undefined,
-  t: (k) => k,
-});
-
-export const useLanguage = () => useContext(LanguageContext);
-
-// We lazy-import the translations to keep this file small
-import { translations } from './locales';
-
-export function LanguageProvider({ children }: { children: React.ReactNode }) {
-  const [locale, setLocaleState] = useState<Locale>(getInitialLocale);
-
-  const setLocale = useCallback((l: Locale) => {
-    setLocaleState(l);
-    try {
-      window.localStorage.setItem(STORAGE_KEY, l);
-    } catch {
-      // Continue with in-memory language state when persistence fails.
-    }
-  }, []);
+export function LanguageProvider({ children, initialLocale }: { children: ReactNode; initialLocale: Locale }) {
+  const { pathname, hash } = useLocation();
+  const [locale, setLanguage] = useState(initialLocale);
+  const [preferred, setPreferred] = useState<Locale>();
+  const confirming = pathname === confirmation;
 
   useEffect(() => {
-    // Update html lang attribute
-    const langMap: Record<Locale, string> = {
-      'zh-CN': 'zh-CN',
-      'zh-TW': 'zh-TW',
-      'en': 'en',
-    };
-    document.documentElement.lang = langMap[locale];
+    const language = preferredLocale();
+    setPreferred(language);
+    if (confirming) setLanguage(language);
+  }, [confirming]);
+
+  useEffect(() => {
+    document.documentElement.lang = locale;
   }, [locale]);
 
-  const t = useCallback((key: string): string => {
-    const dict = translations[locale];
-    return (dict as Record<string, string>)[key] || key;
-  }, [locale]);
+  function setLocale(next: Locale) {
+    try { localStorage.setItem(STORAGE_KEY, next); } catch { /* Optional preference. */ }
+    // Never reload a one-time confirmation URL or copy its token into a language link.
+    if (confirming) setLanguage(next);
+    else if (next !== locale) window.location.assign(localizedPath(next, pathname) + hash);
+  }
 
+  const t = (key: string) => translations[locale][key] ?? key;
   return (
-    <LanguageContext.Provider value={{ locale, setLocale, t }}>
+    <LanguageContext.Provider value={{ locale, preferred, setLocale, t }}>
       {children}
     </LanguageContext.Provider>
   );

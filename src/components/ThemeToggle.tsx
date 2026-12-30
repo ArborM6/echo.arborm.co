@@ -1,17 +1,15 @@
-import React, { useEffect, useState } from 'react';
+import { useEffect, useState } from 'react';
 import { Sun, Moon } from 'lucide-react';
 import { useLanguage } from '../i18n';
 type Theme = 'light' | 'dark';
-function getInitialTheme(): Theme {
-  if (typeof window === 'undefined') return 'light';
-  const saved = window.localStorage.getItem('echo-theme') as Theme | null;
-  if (saved === 'light' || saved === 'dark') return saved;
-  return 'light';
-}
 export function ThemeToggle() {
-  const [theme, setTheme] = useState<Theme>(getInitialTheme);
+  const [theme, setTheme] = useState<Theme | null>(null);
   const { t } = useLanguage();
   useEffect(() => {
+    if (!theme) {
+      setTheme(document.documentElement.dataset.theme === 'dark' ? 'dark' : 'light');
+      return;
+    }
     document.documentElement.setAttribute('data-theme', theme);
     try {
       window.localStorage.setItem('echo-theme', theme);

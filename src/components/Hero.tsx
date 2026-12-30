@@ -1,4 +1,5 @@
-import React, { useRef } from 'react';
+import { useRef } from 'react';
+import { track } from '@vercel/analytics/react';
 import { useScroll } from 'framer-motion';
 import { Apple, ArrowUpRight } from 'lucide-react';
 import { InkBackground } from './InkBackground';
@@ -34,7 +35,7 @@ export function Hero() {
     target: ref,
     offset: ['start start', 'end start']
   });
-  const { t } = useLanguage();
+  const { t, locale } = useLanguage();
 
   return (
     <section
@@ -65,9 +66,10 @@ export function Hero() {
 
             <div
               className="mt-10 flex flex-col gap-4 max-w-[480px] md:flex-row md:flex-wrap"
-              id="download">
+              id="download" style={{ scrollMarginTop: 96 }}>
 
               <a
+                onClick={() => track('store_click', { platform: 'iOS', locale })}
                 href="https://apps.apple.com/app/echo-%E5%9B%9E%E5%93%8D/id6826781454"
                 target="_blank"
                 rel="noopener noreferrer"
@@ -81,6 +83,7 @@ export function Hero() {
               </a>
 
               <a
+                onClick={() => track('store_click', { platform: 'Android', locale })}
                 href="https://play.google.com/store/apps/details?id=co.arborm.echo"
                 target="_blank"
                 rel="noopener noreferrer"
@@ -94,7 +97,7 @@ export function Hero() {
               </a>
             </div>
 
-            <div className="mt-10 flex flex-wrap items-center gap-x-4 gap-y-2 ink-faint font-sans-cn text-[11px] tracking-widest">
+            <div className="mt-10 flex flex-wrap items-center gap-x-2 sm:gap-x-4 gap-y-2 ink-faint font-sans-cn text-[11px] tracking-normal sm:tracking-widest">
               <span>{t('hero.tag_langs')}</span>
               <span className="w-px h-3 bg-current opacity-30" />
               <span>{t('hero.tag_guest')}</span>

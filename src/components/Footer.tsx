@@ -1,9 +1,10 @@
-import React from 'react';
 import { Mail } from 'lucide-react';
-import { Link } from 'react-router-dom';
+import { confirmation, languages, locales, localizedPath } from '../site';
+import { Link, useLocation } from 'react-router-dom';
 import { useLanguage } from '../i18n';
 export function Footer() {
-  const { t } = useLanguage();
+  const { t, locale } = useLanguage();
+  const { pathname } = useLocation();
   return (
     <footer className="relative w-full pt-16 pb-12 overflow-hidden">
       {/* faint ink-wash mountain watermark */}
@@ -76,6 +77,9 @@ export function Footer() {
               <p className="font-song text-sm ink-text mb-3 tracking-wider">
                 {t('footer.contact')}
               </p>
+              <a href="https://arborm.co/" className="block mb-2 min-[480px]:hidden font-song text-sm ink-soft">
+                {t('nav.company')} ↗
+              </a>
               <a
                 href="mailto:support@arborm.co"
                 className="inline-flex items-center gap-2 font-song text-[14px] ink-soft hover:ink-text transition-colors duration-500">
@@ -90,7 +94,7 @@ export function Footer() {
               </p>
               <ul className="space-y-2">
                 <li>
-                  <Link
+                  <Link reloadDocument
                     to="/privacy"
                     className="font-song text-[14px] ink-soft hover:ink-text transition-colors duration-500">
                     
@@ -98,21 +102,31 @@ export function Footer() {
                   </Link>
                 </li>
                 <li>
-                  <Link
+                  <Link reloadDocument
                     to="/terms"
                     className="font-song text-[14px] ink-soft hover:ink-text transition-colors duration-500">
                     
                     {t('footer.terms')}
                   </Link>
                 </li>
-                <li><Link to="/support" className="font-song text-[14px] ink-soft hover:ink-text transition-colors duration-500">{t('footer.support')}</Link></li>
-                <li><Link to="/delete-account" className="font-song text-[14px] ink-soft hover:ink-text transition-colors duration-500">{t('footer.delete_account')}</Link></li>
+                <li><Link reloadDocument to="/support" className="font-song text-[14px] ink-soft hover:ink-text transition-colors duration-500">{t('footer.support')}</Link></li>
+                <li><Link reloadDocument to="/delete-account" className="font-song text-[14px] ink-soft hover:ink-text transition-colors duration-500">{t('footer.delete_account')}</Link></li>
               </ul>
             </div>
           </div>
         </div>
 
-        <div className="mt-16 flex flex-col md:flex-row md:items-center md:justify-center gap-x-4 gap-y-1.5 font-sans-cn text-[11px] ink-faint text-center">
+        <div className="mt-16 font-sans-cn text-[11px] ink-faint text-center">
+          {pathname !== confirmation && (
+            <div className="flex flex-wrap justify-center gap-x-6 gap-y-2 text-sm ink-soft">
+              {locales.map((lang) => (
+                <a key={lang} href={localizedPath(lang, pathname)} lang={lang}
+                  hrefLang={languages[lang].alternate} aria-current={lang === locale ? 'page' : undefined}>
+                  {languages[lang].label}
+                </a>
+              ))}
+            </div>
+          )}
           <span className="block mt-6">{t('footer.copyright')}</span>
         </div>
       </div>

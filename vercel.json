@@ -1,12 +1,16 @@
 {
   "rewrites": [
     {
-      "source": "/api/(.*)",
-      "destination": "/api/$1"
+      "source": "/:page(privacy|terms|support|delete-account|photo-poem|daily-poem|en|zh-hant)",
+      "destination": "/:page.html"
     },
     {
-      "source": "/(.*)",
-      "destination": "/index.html"
+      "source": "/:lang(en|zh-hant)/:page(privacy|terms|support|delete-account|photo-poem|daily-poem)",
+      "destination": "/:lang/:page.html"
+    },
+    {
+      "source": "/delete-account/confirm",
+      "destination": "/delete-account/confirm.html"
     }
   ],
   "headers": [
@@ -18,6 +22,46 @@
           "value": "public, max-age=31536000, immutable"
         }
       ]
+    },
+    {
+      "source": "/delete-account/confirm(.*)",
+      "headers": [
+        {
+          "key": "Referrer-Policy",
+          "value": "no-referrer"
+        },
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex, nofollow"
+        },
+        {
+          "key": "Cache-Control",
+          "value": "private, no-store"
+        }
+      ]
+    }
+  ],
+  "trailingSlash": false,
+  "redirects": [
+    {
+      "source": "/index.html",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/:page(privacy|terms|support|delete-account|photo-poem|daily-poem|en|zh-hant).html",
+      "destination": "/:page",
+      "permanent": true
+    },
+    {
+      "source": "/:lang(en|zh-hant)/:page(privacy|terms|support|delete-account|photo-poem|daily-poem).html",
+      "destination": "/:lang/:page",
+      "permanent": true
+    },
+    {
+      "source": "/delete-account/confirm.html",
+      "destination": "/delete-account/confirm",
+      "permanent": true
     }
   ]
 }

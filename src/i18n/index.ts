@@ -1,2 +1,2 @@
-export { LanguageProvider, useLanguage } from './LanguageContext';
-export type { Locale } from './LanguageContext';
+export { LanguageProvider } from './LanguageContext';
+export { useLanguage, type Locale } from './language';

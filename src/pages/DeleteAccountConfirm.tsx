@@ -81,7 +81,7 @@ export function DeleteAccountConfirm() {
             <div className="status-icon">❌</div>
             <p>{t('delete.confirm_error')}</p>
             <p style={{ marginTop: '1em' }}>
-              <Link to="/delete-account" style={{ color: 'var(--gold)' }}>
+              <Link reloadDocument to="/delete-account" style={{ color: 'var(--gold)' }}>
                 {t('delete.confirm_back')}
               </Link>
             </p>

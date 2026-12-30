@@ -12,19 +12,19 @@ export function Nav() {
   const links = [
   {
     label: t('nav.features'),
-    href: '/#features'
+    href: '#features'
   },
   {
     label: t('nav.showcase'),
-    href: '/#showcase'
+    href: '#showcase'
   },
   {
     label: t('nav.subscription'),
-    href: '/#subscription'
+    href: '#subscription'
   },
   {
     label: t('nav.faq'),
-    href: '/#faq'
+    href: '#faq'
   }];
 
   const handleBrandClick = (e: React.MouseEvent) => {
@@ -84,7 +84,7 @@ export function Nav() {
         }} />
       
 
-      <div className="relative max-w-7xl mx-auto px-6 md:px-10 py-3 md:py-3.5 flex items-center justify-between">
+      <div className="relative max-w-7xl mx-auto px-4 sm:px-6 md:px-10 py-3 md:py-3.5 flex items-center justify-between">
         {/* Brand */}
         <Link
           to="/"
@@ -125,7 +125,7 @@ export function Nav() {
           <a
             key={l.label}
             href={l.href}
-            className="hidden md:inline-block relative whitespace-nowrap font-song text-sm ink-soft hover:ink-text transition-colors duration-500 px-3 py-1.5 group/link">
+            className="hidden lg:inline-block relative whitespace-nowrap font-song text-sm ink-soft hover:ink-text transition-colors duration-500 px-3 py-1.5 group/link">
             
                 <span>{l.label}</span>
                 {/* animated underline */}
@@ -143,7 +143,7 @@ export function Nav() {
           {onHome &&
           <span
             aria-hidden="true"
-            className="hidden md:inline-block w-px h-3.5 mx-1 md:mx-2"
+            className="hidden lg:inline-block w-px h-3.5 mx-1 md:mx-2"
             style={{
               background: 'rgba(74, 74, 69, 0.18)'
             }} />
@@ -155,7 +155,7 @@ export function Nav() {
             href="https://arborm.co/"
             target="_blank"
             rel="noopener noreferrer"
-            className="group/company inline-flex items-center gap-1.5 whitespace-nowrap font-song text-sm ink-soft hover:ink-text transition-colors duration-500 px-2.5 md:px-3 py-1.5"
+            className="group/company hidden min-[480px]:inline-flex items-center gap-1.5 whitespace-nowrap font-song text-sm ink-soft hover:ink-text transition-colors duration-500 px-2.5 md:px-3 py-1.5"
             aria-label={t('nav.company_aria')}>
             
             <span>{t('nav.company')}</span>
