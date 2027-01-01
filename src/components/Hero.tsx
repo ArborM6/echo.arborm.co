@@ -48,16 +48,16 @@ export function Hero() {
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-6 items-center">
           {/* text */}
           <div className="lg:col-span-7 z-10 lg:pl-16 xl:pl-24">
-            <p className="font-sans-cn text-xs tracking-[0.4em] ink-faint mb-6">
-              
-              {t('hero.subtitle')}
-            </p>
-
-            <h1 className="font-song font-medium ink-text text-[2.4rem] sm:text-5xl md:text-6xl leading-[1.35] tracking-wide">
-              {t('hero.title')}
+            <h1 className="font-song font-medium ink-text">
+              <span className="block font-sans-cn text-sm tracking-[0.14em] ink-soft mb-6">
+                {t('hero.subtitle')}
+              </span>
+              <span className="block whitespace-pre-line text-balance text-[clamp(1.6rem,9.8vw,3.25rem)] lg:text-[clamp(2.6rem,5.2vw,3.4rem)] leading-[1.32] tracking-wide">
+                {t('hero.title')}
+              </span>
             </h1>
 
-            <p className="mt-8 font-song text-[15px] md:text-base leading-[2] ink-soft max-w-xl">
+            <p className="mt-8 font-song text-pretty text-[15px] md:text-base leading-[2] ink-soft max-w-xl">
               
               {t('hero.desc_1')}
               <br className="hidden md:block" />

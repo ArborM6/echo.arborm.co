@@ -1,11 +1,11 @@
 {
   "rewrites": [
     {
-      "source": "/:page(privacy|terms|support|delete-account|photo-poem|daily-poem|en|zh-hant)",
+      "source": "/:page(privacy|terms|support|delete-account|ai-poem|photo-poem|daily-poem|en|zh-hant)",
       "destination": "/:page.html"
     },
     {
-      "source": "/:lang(en|zh-hant)/:page(privacy|terms|support|delete-account|photo-poem|daily-poem)",
+      "source": "/:lang(en|zh-hant)/:page(privacy|terms|support|delete-account|ai-poem|photo-poem|daily-poem)",
       "destination": "/:lang/:page.html"
     },
     {
@@ -49,12 +49,12 @@
       "permanent": true
     },
     {
-      "source": "/:page(privacy|terms|support|delete-account|photo-poem|daily-poem|en|zh-hant).html",
+      "source": "/:page(privacy|terms|support|delete-account|ai-poem|photo-poem|daily-poem|en|zh-hant).html",
       "destination": "/:page",
       "permanent": true
     },
     {
-      "source": "/:lang(en|zh-hant)/:page(privacy|terms|support|delete-account|photo-poem|daily-poem).html",
+      "source": "/:lang(en|zh-hant)/:page(privacy|terms|support|delete-account|ai-poem|photo-poem|daily-poem).html",
       "destination": "/:lang/:page",
       "permanent": true
     },

@@ -3,16 +3,17 @@ import { StaticRouter } from 'react-router-dom/server.js';
 import { App } from './App';
 import { LanguageProvider, type Locale } from './i18n';
 import { translations } from './i18n/locales';
-import { confirmation, languages, locales, localizedPath, origin, publicPages, type PublicPage } from './site';
+import { confirmation, guideTopics, languages, locales, localizedPath, origin, publicPages, type PublicPage } from './site';
 
 const metadata = {
   'zh-CN': {
-    name: '回响 Echo',
-    title: '回响 Echo · AI 写诗、拍照写诗与每日一诗',
+    title: '回响 Echo · AI 拍照写诗与每日一诗',
+    photoTitle: '拍照写诗指南，如何用照片生成诗歌？',
     descriptions: {
-      '/': '用回响把照片、天气和节气写成诗。翻看七款诗笺，切换简体、繁体和英文译文，在桌面小组件读诗。支持 iOS 和 Android，可免登录体验。',
-      '/photo-poem': '在回响里拍照或从相册选图，用 AI 为照片写一首诗。了解照片大小限制、预览与更换步骤，以及游客作品的保存方式。',
-      '/daily-poem': '在回响设置每日一诗和读诗时间，把诗歌小组件放到 iPhone 或 Android 桌面，翻看最近的诗，排查提醒问题。',
+      '/': '回响 Echo 是阿博木开发的 AI 写诗 App。拍照或从相册选图，用照片生成诗歌，也可以开启每日一诗，在 iPhone 或安卓桌面读诗。支持免登录体验。',
+      '/ai-poem': '第一次用 AI 写诗？在回响里从天气、节气或一张照片开始。读一读写同一座站台的白话诗和家书，了解怎么选文体、配图和诗笺。',
+      '/photo-poem': '在回响里拍照写诗，三步用照片生成诗歌。对照雨天远景和近景的诗句，学会选图、保留原图作配图，处理照片超过 10 MB 的问题。',
+      '/daily-poem': '把回响的每日一诗设在早上 7 点半。在 iPhone 或安卓桌面添加诗歌小组件，翻读最近十首诗，排查没有收到新诗或提醒的原因。',
       '/support': '联系回响支持团队，查找登录、找回密码、通知、订阅取消、订单号和账号删除的常见问题解答。',
       '/privacy': '了解回响如何使用和保存个人资料、作品和设备信息，以及如何管理授权、联系团队和行使数据权利。',
       '/terms': '查看回响的服务范围、账号规则、作品使用、Echo Pro 订阅及取消方式等用户协议条款。',
@@ -20,12 +21,13 @@ const metadata = {
     },
   },
   'zh-TW': {
-    name: '回響 Echo',
-    title: '回響 Echo · AI 寫詩、拍照寫詩與每日一詩',
+    title: '回響 Echo · AI 拍照寫詩與每日一詩',
+    photoTitle: '拍照寫詩指南，如何用照片生成詩歌？',
     descriptions: {
-      '/': '用回響把照片、天氣和節氣寫成詩。翻看七款詩箋，切換繁體、簡體與英文譯文，在桌面小工具讀詩。支援 iOS 和 Android，可免登入體驗。',
-      '/photo-poem': '在回響裡拍照或從相簿選圖，用 AI 為照片寫一首詩。了解照片大小限制、預覽與更換步驟，以及訪客作品的儲存方式。',
-      '/daily-poem': '在回響設定每日一詩和讀詩時間，把詩歌小工具放到 iPhone 或 Android 主畫面，翻看最近的詩，排查提醒問題。',
+      '/': '回響 Echo 是阿博木開發的 AI 寫詩 App。拍照或從相簿選圖，用照片生成詩歌，也可以開啟每日一詩，在 iPhone 或 Android 主畫面讀詩。支援免登入體驗。',
+      '/ai-poem': '第一次用 AI 寫詩？在回響裡從天氣、節氣或一張照片開始。讀一讀寫同一座月台的白話詩和家書，了解怎麼選文體、配圖和詩箋。',
+      '/photo-poem': '在回響裡拍照寫詩，三步用照片生成詩歌。對照雨天遠景和近景的詩句，學會選圖、保留原圖作配圖，處理照片超過 10 MB 的問題。',
+      '/daily-poem': '把回響的每日一詩設在早上 7 點半。在 iPhone 或 Android 主畫面加入詩歌小工具，翻讀最近十首詩，找出沒收到新詩或提醒的原因。',
       '/support': '聯絡回響支援團隊，查找登入、重設密碼、通知、取消訂閱、訂單編號和刪除帳號的常見問題解答。',
       '/privacy': '了解回響如何使用和保存個人資料、作品和裝置資訊，以及如何管理授權、聯絡團隊和行使資料權利。',
       '/terms': '查看回響的服務範圍、帳號規則、作品使用、Echo Pro 訂閱及取消方式等使用者協議條款。',
@@ -33,12 +35,13 @@ const metadata = {
     },
   },
   en: {
-    name: 'Echo',
     title: 'Echo · AI Poetry App for Photo Poems and Daily Poems',
+    photoTitle: 'How to turn a photo into a poem with AI',
     descriptions: {
       '/': 'Turn a photo into a poem or let the weather inspire a verse. Read in English or Chinese and keep recent poems in an iOS or Android home screen widget.',
-      '/photo-poem': 'Write a poem from a photo with Echo. Learn how to pick a picture, check its size, preview it and keep the finished poem with the original image.',
-      '/daily-poem': 'Set a daily reading time in Echo, add the poetry widget to your iPhone or Android home screen, browse recent poems and troubleshoot missing reminders.',
+      '/ai-poem': 'Write your first poem with AI in Echo. Compare a free verse poem and a letter about the same train platform, then choose a writing style and illustration.',
+      '/photo-poem': 'Turn a photo into a poem in three steps. Compare two rainy day poems, choose a frame, keep the original picture and handle files over 10 MB in Echo.',
+      '/daily-poem': 'Set a daily poem for 7:30 a.m. in Echo. Add a poetry widget to your iPhone or Android home screen and find out why a reminder did not arrive.',
       '/support': 'Get help with Echo sign-in, password resets, notifications, subscriptions, order IDs and account deletion, or contact the support team.',
       '/privacy': 'Learn how Echo handles your profile, poems and device information, how long it keeps data and how to manage consent or contact the team.',
       '/terms': 'Read the terms for using Echo, including account rules, content rights, Echo Pro subscriptions, cancellations and support.',
@@ -48,23 +51,42 @@ const metadata = {
 };
 
 const titleKeys = {
-  '/photo-poem': 'guide.photo-poem', '/daily-poem': 'guide.daily-poem',
+  '/ai-poem': 'guide.ai-poem', '/photo-poem': 'guide.photo-poem', '/daily-poem': 'guide.daily-poem',
   '/support': 'footer.support', '/privacy': 'footer.privacy', '/terms': 'footer.terms',
   '/delete-account': 'footer.delete_account',
 };
 
 function pageHead(locale: Locale, page: PublicPage) {
   const meta = metadata[locale];
-  const title = page === '/' ? meta.title : translations[locale][titleKeys[page]] + ' · ' + meta.name;
+  const siteName = translations[locale]['site.name'];
+  const label = page === '/' ? siteName : translations[locale][titleKeys[page]];
+  const heading = page === '/photo-poem' ? meta.photoTitle : label;
+  const title = page === '/' ? meta.title : heading + ' · ' + siteName;
   const description = meta.descriptions[page];
   const url = origin + localizedPath(locale, page);
   const image = origin + '/logo-square.png';
+  const siteId = origin + '/#website';
+  const isGuide = guideTopics.some(topic => page === '/' + topic);
   const schema = {
     '@context': 'https://schema.org',
-    '@type': page === '/' ? 'WebSite' : 'WebPage',
-    name: page === '/' ? meta.name : title,
+    ...(url === origin + '/' ? {
+      '@type': 'WebSite', '@id': siteId, name: siteName,
+      alternateName: ['回响', '回響 Echo', 'echo.arborm.co'],
+    } : {
+      '@type': 'WebPage', name: title,
+      isPartOf: { '@type': 'WebSite', '@id': siteId, url: origin + '/', name: translations['zh-CN']['site.name'] },
+    }),
     url, description, inLanguage: locale,
-    publisher: { '@type': 'Organization', name: 'Arbor M.', url: 'https://arborm.co/' },
+    publisher: { '@type': 'Organization', name: 'Arbor M.', alternateName: '阿博木', url: 'https://arborm.co/' },
+    ...(isGuide && {
+      breadcrumb: {
+        '@type': 'BreadcrumbList',
+        itemListElement: [
+          { '@type': 'ListItem', position: 1, name: siteName, item: origin + localizedPath(locale, '/') },
+          { '@type': 'ListItem', position: 2, name: label, item: url },
+        ],
+      },
+    }),
   };
   return <>
     <title>{title}</title>
@@ -76,7 +98,7 @@ function pageHead(locale: Locale, page: PublicPage) {
     <link rel="alternate" hrefLang="x-default" href={origin + page} />
     <meta property="og:type" content="website" />
     <meta property="og:url" content={url} />
-    <meta property="og:site_name" content={meta.name} />
+    <meta property="og:site_name" content={siteName} />
     <meta property="og:locale" content={languages[locale].og} />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />

@@ -1,7 +1,7 @@
 import { Link } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import {
-  Mountain,
+  Camera,
   ScrollText,
   Languages,
   Calendar,
@@ -16,7 +16,7 @@ export function Features() {
 
   const features = [
     {
-      icon: <Mountain className="w-5 h-5" strokeWidth={1.3} />,
+      icon: <Camera className="w-5 h-5" strokeWidth={1.3} />,
       title: t('features.item1_title'),
       desc: t('features.item1_desc'),
       guide: '/photo-poem',
@@ -25,17 +25,9 @@ export function Features() {
     {
       icon: <ScrollText className="w-5 h-5" strokeWidth={1.3} />,
       title: t('features.item2_title'),
-      desc: t('features.item2_desc')
-    },
-    {
-      icon: <Languages className="w-5 h-5" strokeWidth={1.3} />,
-      title: t('features.item3_title'),
-      desc: t('features.item3_desc')
-    },
-    {
-      icon: <Calendar className="w-5 h-5" strokeWidth={1.3} />,
-      title: t('features.item4_title'),
-      desc: t('features.item4_desc')
+      desc: t('features.item2_desc'),
+      guide: '/ai-poem',
+      link: t('guide.ai-poem')
     },
     {
       icon: <LayoutGrid className="w-5 h-5" strokeWidth={1.3} />,
@@ -43,6 +35,16 @@ export function Features() {
       desc: t('features.item5_desc'),
       guide: '/daily-poem',
       link: t('guide.daily-poem')
+    },
+    {
+      icon: <Calendar className="w-5 h-5" strokeWidth={1.3} />,
+      title: t('features.item4_title'),
+      desc: t('features.item4_desc')
+    },
+    {
+      icon: <Languages className="w-5 h-5" strokeWidth={1.3} />,
+      title: t('features.item3_title'),
+      desc: t('features.item3_desc')
     },
     {
       icon: <BookOpen className="w-5 h-5" strokeWidth={1.3} />,
@@ -62,11 +64,9 @@ export function Features() {
       <div className="max-w-6xl mx-auto px-6 md:px-10">
         <motion.div
           initial={{
-            opacity: 0,
             y: 16
           }}
           whileInView={{
-            opacity: 1,
             y: 0
           }}
           viewport={{
@@ -102,11 +102,9 @@ export function Features() {
             <motion.div
               key={i}
               initial={{
-                opacity: 0,
                 y: 20
               }}
               whileInView={{
-                opacity: 1,
                 y: 0
               }}
               viewport={{

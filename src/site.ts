@@ -8,7 +8,9 @@ export const languages = {
 } as const;
 export const locales = Object.keys(languages) as Locale[];
 export const confirmation = '/delete-account/confirm';
-export const publicPages = ['/', '/photo-poem', '/daily-poem', '/support', '/privacy', '/terms', '/delete-account'] as const;
+export const guideTopics = ['ai-poem', 'photo-poem', 'daily-poem'] as const;
+export type GuideTopic = typeof guideTopics[number];
+export const publicPages = ['/', ...guideTopics.map(topic => `/${topic}` as const), '/support', '/privacy', '/terms', '/delete-account'] as const;
 export type PublicPage = typeof publicPages[number];
 
 export function localizedPath(locale: Locale, path: string) {

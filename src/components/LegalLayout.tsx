@@ -1,5 +1,4 @@
 import React, { useEffect } from 'react';
-import { motion } from 'framer-motion';
 import { Link } from 'react-router-dom';
 import { ChevronLeft } from 'lucide-react';
 import { Footer } from './Footer';
@@ -10,7 +9,7 @@ type Props = {
   title: string;
   updatedAt: string;
   children: React.ReactNode;
-  label?: string;
+  label?: React.ReactNode;
   noIndex?: boolean;
   versionInfo?: string;
 };
@@ -86,24 +85,11 @@ export function LegalLayout({ title, updatedAt, children, label, noIndex, versio
       </header>
 
       <main className="relative max-w-3xl mx-auto px-6 md:px-10 pt-32 md:pt-40 pb-16 md:pb-24">
-        <motion.div
-          initial={{
-            opacity: 0,
-            y: 12
-          }}
-          animate={{
-            opacity: 1,
-            y: 0
-          }}
-          transition={{
-            duration: 1.2,
-            ease: 'easeOut'
-          }}>
-          
-          <p className="font-sans-cn text-[11px] tracking-[0.4em] ink-faint mb-4">
+        <div>
+          <div className="font-sans-cn text-[11px] tracking-[0.4em] ink-faint mb-4">
             {label || t('legal.privacy_label')}
-          </p>
-          <h1 className="font-song text-3xl md:text-4xl ink-text leading-relaxed">
+          </div>
+          <h1 className="font-song text-balance text-[clamp(1.2rem,7.35vw,1.875rem)] md:text-4xl ink-text !leading-[1.45]">
             {title}
           </h1>
           {updatedAt !== '' && (
@@ -115,26 +101,11 @@ export function LegalLayout({ title, updatedAt, children, label, noIndex, versio
           <div className="mt-8">
             <MountainDivider opacity={0.3} />
           </div>
-        </motion.div>
+        </div>
 
-        <motion.article
-          initial={{
-            opacity: 0,
-            y: 16
-          }}
-          animate={{
-            opacity: 1,
-            y: 0
-          }}
-          transition={{
-            duration: 1.4,
-            delay: 0.2,
-            ease: 'easeOut'
-          }}
-          className="mt-12 md:mt-16 legal-prose font-song ink-text">
-          
+        <article className="mt-12 md:mt-16 legal-prose font-song ink-text">
           {children}
-        </motion.article>
+        </article>
       </main>
 
       <Footer />
